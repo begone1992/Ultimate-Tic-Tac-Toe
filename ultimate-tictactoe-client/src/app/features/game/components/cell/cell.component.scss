@@ -1,0 +1,54 @@
+.cell {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--color-bg);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-weight: 900;
+  font-size: clamp(0.85rem, 2.2vw, 1.5rem);
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    transform 80ms ease;
+  user-select: none;
+
+  &--x {
+    color: var(--color-x);
+    text-shadow: 0 0 8px var(--color-x-glow);
+    animation: scale-in 180ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  &--o {
+    color: var(--color-o);
+    text-shadow: 0 0 8px var(--color-o-glow);
+    animation: scale-in 180ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  // Hover state — only on empty, enabled cells
+  &--empty:not(:disabled):hover {
+    background: var(--color-accent-dim);
+    transform: scale(1.06);
+  }
+
+  &--empty:not(:disabled):active {
+    transform: scale(0.94);
+  }
+
+  &:disabled {
+    cursor: default;
+
+    &.cell--empty {
+      opacity: 0.25;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+    border-radius: 2px;
+  }
+}

@@ -1,0 +1,86 @@
+.scoreboard {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(600px, 100vw - 2rem);
+  animation: fade-in 300ms ease both;
+
+  &__side {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.625rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    transition: all var(--transition-normal);
+    min-width: 0;
+
+    &--me { flex-direction: row; }
+    &--opponent { flex-direction: row-reverse; text-align: right; }
+
+    &--x {
+      border-color: color-mix(in srgb, var(--color-x) 30%, transparent);
+    }
+    &--o {
+      border-color: color-mix(in srgb, var(--color-o) 30%, transparent);
+    }
+
+    &--active {
+      background: var(--color-surface-2);
+      box-shadow: var(--shadow-sm);
+
+      &.scoreboard__side--x {
+        background: var(--color-x-dim);
+        box-shadow: 0 0 12px var(--color-x-glow);
+      }
+      &.scoreboard__side--o {
+        background: var(--color-o-dim);
+        box-shadow: 0 0 12px var(--color-o-glow);
+      }
+    }
+  }
+
+  &__symbol {
+    font-family: var(--font-mono);
+    font-weight: 900;
+    font-size: 1.25rem;
+    line-height: 1;
+    flex-shrink: 0;
+
+    .scoreboard__side--x & { color: var(--color-x); }
+    .scoreboard__side--o & { color: var(--color-o); }
+  }
+
+  &__name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__score {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--color-text-primary);
+    flex-shrink: 0;
+    min-width: 1.5ch;
+    text-align: center;
+    transition: transform var(--transition-fast);
+  }
+
+  &__divider {
+    font-size: 0.65rem;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    color: var(--color-text-muted);
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+  }
+}

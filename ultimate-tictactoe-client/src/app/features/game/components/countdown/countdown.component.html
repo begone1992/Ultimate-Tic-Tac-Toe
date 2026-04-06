@@ -1,0 +1,17 @@
+<div class="countdown" aria-live="assertive" aria-atomic="true">
+  <p class="countdown__label">{{ 'countdown.starting_in' | translate }}</p>
+
+  <div class="countdown__ring" aria-hidden="true">
+    <svg viewBox="0 0 80 80" class="countdown__ring-svg">
+      <circle cx="40" cy="40" r="34"
+              class="countdown__ring-track"/>
+      <circle cx="40" cy="40" r="34"
+              class="countdown__ring-progress"
+              [style.stroke-dashoffset]="213.6 - (213.6 / 3) * count()"/>
+    </svg>
+  </div>
+
+  <div class="countdown__number" [attr.data-count]="count()">
+    {{ count() > 0 ? count() : '' }}
+  </div>
+</div>

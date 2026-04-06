@@ -1,0 +1,50 @@
+{
+  "home": {
+    "title": "Ultimate Tic-Tac-Toe",
+    "subtitle": "Nested boards. Forced moves. Pure strategy.",
+    "or": "or",
+    "create_room": "Create Room",
+    "creating": "Creating…",
+    "join_room": "Join Room",
+    "joining": "Joining…",
+    "room_id_placeholder": "Room ID",
+    "error_create": "Failed to create room.",
+    "error_join": "Failed to join room."
+  },
+  "lobby": {
+    "you": "You",
+    "waiting_opponent_join": "Waiting for opponent…",
+    "waiting_opponent_name": "Waiting for opponent's name…",
+    "enter_name": "Enter your name",
+    "confirm": "Confirm"
+  },
+  "countdown": {
+    "starting_in": "Game starting in"
+  },
+  "scoreboard": {
+    "vs": "VS"
+  },
+  "game": {
+    "room_label": "Room",
+    "copy_room_id": "Click to copy room ID",
+    "you_are": "You are",
+    "waiting_start": "Waiting for the game to start…",
+    "waiting_opponent": "Waiting for opponent to join…",
+    "enter_name": "Enter your name to continue",
+    "waiting_opponent_name": "Waiting for opponent's name…",
+    "game_starting": "Game starting…",
+    "your_turn": "Your turn",
+    "opponent_turn": "Opponent's turn…",
+    "opponent_disconnected": "Opponent disconnected.",
+    "opponent_reconnecting": "Opponent disconnected — waiting for reconnect…",
+    "opponent_left": "Opponent has left. They may reconnect.",
+    "you_win": "You win!",
+    "you_lose": "You lose.",
+    "draw": "It's a draw!"
+  },
+  "rematch": {
+    "button": "Rematch",
+    "waiting_opponent": "Waiting for opponent to accept…",
+    "opponent_wants": "Opponent wants a rematch!"
+  }
+}

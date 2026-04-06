@@ -1,0 +1,77 @@
+<div class="lobby">
+
+  <!-- Players row -->
+  <div class="lobby__players">
+
+    <!-- My seat -->
+    <div class="lobby__seat lobby__seat--mine"
+         [class.lobby__seat--x]="mySymbol() === 'X'"
+         [class.lobby__seat--o]="mySymbol() === 'O'">
+      <span class="lobby__seat-symbol">{{ mySymbol() }}</span>
+      @if (myName; as name) {
+        <span class="lobby__seat-name">{{ name }}</span>
+        <span class="lobby__seat-ready">✓</span>
+      } @else {
+        <span class="lobby__seat-name lobby__seat-name--placeholder">
+          {{ 'lobby.you' | translate }}
+        </span>
+      }
+    </div>
+
+    <div class="lobby__vs">VS</div>
+
+    <!-- Opponent seat -->
+    <div class="lobby__seat lobby__seat--opponent"
+         [class.lobby__seat--x]="opponentSymbol === 'X'"
+         [class.lobby__seat--o]="opponentSymbol === 'O'">
+      <span class="lobby__seat-symbol">{{ opponentSymbol }}</span>
+      @if (waitingForOpponent) {
+        <span class="lobby__seat-name lobby__seat-name--waiting">
+          {{ 'lobby.waiting_opponent_join' | translate }}
+        </span>
+        <div class="lobby__seat-spinner"></div>
+      } @else if (opponentName) {
+        <span class="lobby__seat-name">{{ opponentName }}</span>
+        <span class="lobby__seat-ready">✓</span>
+      } @else {
+        <span class="lobby__seat-name lobby__seat-name--waiting">
+          {{ 'lobby.waiting_opponent_name' | translate }}
+        </span>
+        <div class="lobby__seat-spinner"></div>
+      }
+    </div>
+
+  </div>
+
+  <!-- Name input — shown until name is submitted -->
+  @if (!nameSubmitted()) {
+    <div class="lobby__form">
+      <label class="lobby__form-label" for="player-name">
+        {{ 'lobby.enter_name' | translate }}
+      </label>
+      <div class="lobby__form-row">
+        <input
+          id="player-name"
+          class="lobby__input"
+          type="text"
+          maxlength="24"
+          [placeholder]="(mySymbol() === 'X' ? 'Player X' : 'Player O')"
+          [value]="nameInput()"
+          (input)="nameInput.set($any($event.target).value)"
+          (keydown.enter)="submitName()"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="btn btn--primary" (click)="submitName()">
+          {{ 'lobby.confirm' | translate }}
+        </button>
+      </div>
+    </div>
+  } @else if (!opponentName && !waitingForOpponent) {
+    <div class="lobby__status">
+      <div class="lobby__status-spinner"></div>
+      <span>{{ 'lobby.waiting_opponent_name' | translate }}</span>
+    </div>
+  }
+
+</div>

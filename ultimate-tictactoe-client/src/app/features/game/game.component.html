@@ -1,0 +1,148 @@
+<section class="game">
+
+  <!-- ── Status bar (always visible) ────────────────────────────────────── -->
+  <header class="game__header">
+    <span class="game__room-id" (click)="copyRoomId()" [title]="'game.copy_room_id' | translate">
+      <span class="game__room-id-icon">⊞</span>
+      {{ 'game.room_label' | translate }}&nbsp;{{ gs.roomId() }}
+    </span>
+
+    <span
+      class="game__status"
+      [class.game__status--my-turn]="gs.isMyTurn()"
+      [class.game__status--finished]="gs.snapshot()?.isFinished"
+    >{{ gs.statusMessage() | translate }}</span>
+
+    @if (gs.mySymbol()) {
+      <span class="game__symbol"
+            [class.game__symbol--x]="gs.mySymbol() === 'X'"
+            [class.game__symbol--o]="gs.mySymbol() === 'O'">
+        {{ 'game.you_are' | translate }}&nbsp;<strong>{{ gs.mySymbol() }}</strong>
+      </span>
+    }
+  </header>
+
+  <!-- ── Error / notice toasts ───────────────────────────────────────────── -->
+  @if (gs.error()) {
+    <div class="game__error" role="alert">{{ gs.error() }}</div>
+  }
+  @if (gs.opponentLeft() && !gs.snapshot()?.isFinished) {
+    <div class="game__notice">{{ 'game.opponent_left' | translate }}</div>
+  }
+
+  <!-- ════════════════════════════════════════════════════════════════════════
+       Phase-based content
+  ════════════════════════════════════════════════════════════════════════ -->
+
+  @switch (gs.phase()) {
+
+    <!-- ── Waiting / Lobby ──────────────────────────────────────────────── -->
+    @case ('WaitingForPlayers') {
+      <app-lobby
+        [snapshot]="gs.snapshot()"
+        [mySymbol]="gs.mySymbol()"
+        [nameSubmitted]="gs.nameSubmitted()"
+        (nameEntered)="onNameEntered($event)"
+      />
+    }
+
+    @case ('WaitingForNames') {
+      <app-lobby
+        [snapshot]="gs.snapshot()"
+        [mySymbol]="gs.mySymbol()"
+        [nameSubmitted]="gs.nameSubmitted()"
+        (nameEntered)="onNameEntered($event)"
+      />
+    }
+
+    <!-- ── Countdown ───────────────────────────────────────────────────── -->
+    @case ('CountingDown') {
+      <app-countdown [count]="gs.countdown()" />
+    }
+
+    <!-- ── Game in progress ────────────────────────────────────────────── -->
+    @case ('InProgress') {
+      <app-scoreboard
+        [mySymbol]="gs.mySymbol()"
+        [myName]="gs.myName()"
+        [opponentName]="gs.opponentName()"
+        [myScore]="gs.myScore()"
+        [opponentScore]="gs.opponentScore()"
+        [isMyTurn]="gs.isMyTurn()"
+      />
+
+      @if (gs.snapshot(); as snap) {
+        <div class="game__turn-indicator">
+          <div class="game__turn-player"
+               [class.game__turn-player--x-active]="snap.currentPlayer === 'X'">
+            <span class="game__turn-player-mark" style="color: var(--color-x)">X</span>
+            @if (snap.currentPlayer === 'X') {
+              <span>{{ (gs.mySymbol() === 'X' ? 'game.your_turn' : 'game.opponent_turn') | translate }}</span>
+            }
+          </div>
+          <div class="game__turn-player"
+               [class.game__turn-player--o-active]="snap.currentPlayer === 'O'">
+            <span class="game__turn-player-mark" style="color: var(--color-o)">O</span>
+            @if (snap.currentPlayer === 'O') {
+              <span>{{ (gs.mySymbol() === 'O' ? 'game.your_turn' : 'game.opponent_turn') | translate }}</span>
+            }
+          </div>
+        </div>
+
+        <app-board
+          [snapshot]="snap"
+          [mySymbol]="gs.mySymbol()"
+          (moveSelected)="onMoveSelected($event)"
+        />
+      }
+    }
+
+    <!-- ── Game finished ───────────────────────────────────────────────── -->
+    @case ('Finished') {
+      <app-scoreboard
+        [mySymbol]="gs.mySymbol()"
+        [myName]="gs.myName()"
+        [opponentName]="gs.opponentName()"
+        [myScore]="gs.myScore()"
+        [opponentScore]="gs.opponentScore()"
+        [isMyTurn]="false"
+      />
+
+      @if (gs.snapshot(); as snap) {
+        <app-board
+          [snapshot]="snap"
+          [mySymbol]="gs.mySymbol()"
+          (moveSelected)="onMoveSelected($event)"
+        />
+
+        <div class="game__result-banner"
+             [class.game__result-banner--win]="snap.winner === gs.mySymbol()"
+             [class.game__result-banner--lose]="snap.winner !== gs.mySymbol() && snap.winner !== 'Draw'"
+             [class.game__result-banner--draw]="snap.winner === 'Draw'">
+          {{ gs.statusMessage() | translate }}
+        </div>
+
+        <!-- Rematch -->
+        <div class="game__rematch">
+          @if (!gs.iHaveVotedRematch()) {
+            <button class="btn btn--primary" (click)="onRematch()">
+              {{ 'rematch.button' | translate }}
+            </button>
+          } @else if (!gs.opponentVotedRematch()) {
+            <div class="game__rematch-waiting">
+              <div class="game__rematch-spinner"></div>
+              <span>{{ 'rematch.waiting_opponent' | translate }}</span>
+            </div>
+          }
+          @if (gs.opponentVotedRematch() && !gs.iHaveVotedRematch()) {
+            <div class="game__rematch-notice">
+              {{ 'rematch.opponent_wants' | translate }}
+            </div>
+          }
+        </div>
+      }
+    }
+
+  }
+
+</section>

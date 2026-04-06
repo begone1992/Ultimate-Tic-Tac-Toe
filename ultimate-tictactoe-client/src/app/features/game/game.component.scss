@@ -1,0 +1,252 @@
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1rem 2.5rem;
+  min-height: calc(100vh - var(--header-height));
+
+  // ── Status bar ─────────────────────────────────────────────────────────────
+  &__header {
+    width: min(600px, 100vw - 2rem);
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    flex-wrap: wrap;
+    animation: fade-in 300ms ease both;
+  }
+
+  &__room-id {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+    transition: border-color var(--transition-normal), color var(--transition-normal);
+    cursor: pointer;
+    user-select: none;
+
+    &:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    &-icon {
+      opacity: 0.6;
+      font-size: 0.65rem;
+    }
+  }
+
+  &__status {
+    flex: 1;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    transition: color var(--transition-normal);
+    white-space: nowrap;
+
+    &--my-turn  { color: var(--color-accent); }
+    &--finished { color: var(--color-text-primary); }
+  }
+
+  &__symbol {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+
+    strong {
+      font-weight: 800;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    &--x {
+      border-color: color-mix(in srgb, var(--color-x) 40%, transparent);
+      background: var(--color-x-dim);
+      strong { color: var(--color-x); }
+    }
+
+    &--o {
+      border-color: color-mix(in srgb, var(--color-o) 40%, transparent);
+      background: var(--color-o-dim);
+      strong { color: var(--color-o); }
+    }
+  }
+
+  // ── Toasts ─────────────────────────────────────────────────────────────────
+  &__error,
+  &__notice {
+    width: min(600px, 100vw - 2rem);
+    padding: 0.625rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    animation: fade-in 200ms ease both;
+  }
+
+  &__error {
+    background: var(--color-x-dim);
+    border: 1px solid color-mix(in srgb, var(--color-x) 40%, transparent);
+    color: var(--color-x);
+  }
+
+  &__notice {
+    background: var(--color-accent-dim);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+    color: var(--color-text-secondary);
+  }
+
+  // ── Waiting state ──────────────────────────────────────────────────────────
+  &__waiting {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    width: min(600px, 100vw - 2rem);
+    aspect-ratio: 1;
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    animation: fade-in 300ms ease both;
+  }
+
+  &__waiting-spinner {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-accent);
+    border-radius: 50%;
+    animation: spin 900ms linear infinite;
+  }
+
+  &__waiting-text {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  // ── Turn indicator strip ───────────────────────────────────────────────────
+  &__turn-indicator {
+    width: min(600px, 100vw - 2rem);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  &__turn-player {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    transition: all var(--transition-normal);
+
+    &-mark {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    &--x-active {
+      border-color: color-mix(in srgb, var(--color-x) 50%, transparent);
+      background: var(--color-x-dim);
+      color: var(--color-x);
+      box-shadow: 0 0 12px var(--color-x-glow);
+    }
+
+    &--o-active {
+      border-color: color-mix(in srgb, var(--color-o) 50%, transparent);
+      background: var(--color-o-dim);
+      color: var(--color-o);
+      box-shadow: 0 0 12px var(--color-o-glow);
+    }
+  }
+
+  // ── Rematch ────────────────────────────────────────────────────────────────
+  &__rematch {
+    width: min(600px, 100vw - 2rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    animation: fade-in 400ms 600ms ease both;
+  }
+
+  &__rematch-waiting {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  &__rematch-spinner {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid var(--color-border);
+    border-top-color: var(--color-accent);
+    border-radius: 50%;
+    animation: spin 900ms linear infinite;
+    flex-shrink: 0;
+  }
+
+  &__rematch-notice {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent-dim);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+    animation: fade-in 200ms ease both;
+  }
+
+  // ── Result banner ──────────────────────────────────────────────────────────
+  &__result-banner {
+    width: min(600px, 100vw - 2rem);
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius-md);
+    text-align: center;
+    font-size: 1.375rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    animation: fade-in 400ms ease both, flash-win 600ms ease 400ms 2;
+
+    &--win {
+      background: var(--color-success-dim);
+      color: var(--color-success);
+      border: 1px solid color-mix(in srgb, var(--color-success) 40%, transparent);
+    }
+    &--lose {
+      background: var(--color-x-dim);
+      color: var(--color-x);
+      border: 1px solid color-mix(in srgb, var(--color-x) 40%, transparent);
+    }
+    &--draw {
+      background: var(--color-surface-2);
+      color: var(--color-text-secondary);
+      border: 1px solid var(--color-border-light);
+    }
+  }
+}

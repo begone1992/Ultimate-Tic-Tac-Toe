@@ -1,0 +1,9 @@
+<button
+  class="cell"
+  [class.cell--x]="value() === 'X'"
+  [class.cell--o]="value() === 'O'"
+  [class.cell--empty]="value() === null"
+  [disabled]="disabled()"
+  (click)="onClick()"
+  [attr.aria-label]="value() ?? 'Empty cell'"
+>{{ value() ?? '' }}</button>

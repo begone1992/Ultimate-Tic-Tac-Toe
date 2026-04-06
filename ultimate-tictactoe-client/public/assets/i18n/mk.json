@@ -1,0 +1,50 @@
+{
+  "home": {
+    "title": "Крајно Тик-Так-Тоу",
+    "subtitle": "Вгнездени табли. Принудни потези. Чиста стратегија.",
+    "or": "или",
+    "create_room": "Создај соба",
+    "creating": "Создавање…",
+    "join_room": "Влези во соба",
+    "joining": "Влегување…",
+    "room_id_placeholder": "ID на соба",
+    "error_create": "Неуспешно создавање на собата.",
+    "error_join": "Неуспешно влегување во собата."
+  },
+  "lobby": {
+    "you": "Вие",
+    "waiting_opponent_join": "Се чека противник…",
+    "waiting_opponent_name": "Се чека името на противникот…",
+    "enter_name": "Внесете го вашето ime",
+    "confirm": "Потврди"
+  },
+  "countdown": {
+    "starting_in": "Играта започнува за"
+  },
+  "scoreboard": {
+    "vs": "VS"
+  },
+  "game": {
+    "room_label": "Соба",
+    "copy_room_id": "Кликнете за да го копирате ID-то на собата",
+    "you_are": "Вие сте",
+    "waiting_start": "Се чека играта да започне…",
+    "waiting_opponent": "Се чека противник да се придружи…",
+    "enter_name": "Внесете го вашето ime за да продолжите",
+    "waiting_opponent_name": "Се чека името на противникот…",
+    "game_starting": "Играта започнува…",
+    "your_turn": "Ваш ред",
+    "opponent_turn": "Ред на противникот…",
+    "opponent_disconnected": "Противникот се исклучи.",
+    "opponent_reconnecting": "Противникот се исклучи — се чека повторно поврзување…",
+    "opponent_left": "Противникот го напушти. Можат да се вратат.",
+    "you_win": "Победивте!",
+    "you_lose": "Изгубивте.",
+    "draw": "Нерешено!"
+  },
+  "rematch": {
+    "button": "Реванш",
+    "waiting_opponent": "Се чека противникот да прифати…",
+    "opponent_wants": "Противникот сака реванш!"
+  }
+}

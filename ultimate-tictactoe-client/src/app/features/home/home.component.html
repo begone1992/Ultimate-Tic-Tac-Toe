@@ -1,0 +1,63 @@
+<section class="home">
+  <div class="home__card">
+
+    <!-- Logo mark -->
+    <div class="home__logo" aria-hidden="true">
+      <div class="home__logo-cell home__logo-cell--x"></div>
+      <div class="home__logo-cell"></div>
+      <div class="home__logo-cell home__logo-cell--o"></div>
+      <div class="home__logo-cell"></div>
+      <div class="home__logo-cell home__logo-cell--accent"></div>
+      <div class="home__logo-cell"></div>
+      <div class="home__logo-cell home__logo-cell--o"></div>
+      <div class="home__logo-cell"></div>
+      <div class="home__logo-cell home__logo-cell--x"></div>
+    </div>
+
+    <!-- Copy -->
+    <div class="home__copy">
+      <h1 class="home__title">{{ 'home.title' | translate }}</h1>
+      <p class="home__subtitle">{{ 'home.subtitle' | translate }}</p>
+    </div>
+
+    <!-- Error -->
+    @if (errorMessage()) {
+      <div class="home__error" role="alert">{{ errorMessage() }}</div>
+    }
+
+    <!-- Actions -->
+    <div class="home__actions">
+      <button
+        class="btn btn--primary home__create-btn"
+        [disabled]="isCreating() || isJoining()"
+        (click)="onCreate()"
+      >
+        {{ (isCreating() ? 'home.creating' : 'home.create_room') | translate }}
+      </button>
+
+      <div class="home__divider">{{ 'home.or' | translate }}</div>
+
+      <div class="home__join">
+        <input
+          class="home__join-input"
+          type="text"
+          [placeholder]="'home.room_id_placeholder' | translate"
+          [value]="joinRoomId()"
+          (input)="joinRoomId.set($any($event.target).value)"
+          (keydown.enter)="onJoin()"
+          [disabled]="isCreating() || isJoining()"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button
+          class="btn btn--secondary"
+          [disabled]="!joinRoomId().trim() || isCreating() || isJoining()"
+          (click)="onJoin()"
+        >
+          {{ (isJoining() ? 'home.joining' : 'home.join_room') | translate }}
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>

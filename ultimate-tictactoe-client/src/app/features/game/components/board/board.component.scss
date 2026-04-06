@@ -1,0 +1,14 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  // Larger outer gap = visual separation between the 9 small boards
+  gap: 8px;
+  padding: 8px;
+  background: var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  // Responsive square — up to 600 px wide
+  width: min(600px, 100vw - 2rem);
+  aspect-ratio: 1;
+  animation: fade-in 350ms ease both;
+}

@@ -1,0 +1,11 @@
+<div class="board" role="grid" aria-label="Ultimate Tic-Tac-Toe board">
+  @for (board of snapshot().boards; track $index; let i = $index) {
+    <app-small-board
+      [board]="board"
+      [boardIndex]="i"
+      [isPlayable]="isBoardPlayable(i)"
+      [isGameFinished]="snapshot().isFinished"
+      (cellSelected)="onCellSelected(i, $event)"
+    />
+  }
+</div>

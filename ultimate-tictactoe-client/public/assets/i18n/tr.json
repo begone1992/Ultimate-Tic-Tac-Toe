@@ -1,0 +1,50 @@
+{
+  "home": {
+    "title": "Nihai Tic-Tac-Toe",
+    "subtitle": "İç içe tahtalar. Zorlu hamleler. Saf strateji.",
+    "or": "veya",
+    "create_room": "Oda Oluştur",
+    "creating": "Oluşturuluyor…",
+    "join_room": "Odaya Katıl",
+    "joining": "Katılınıyor…",
+    "room_id_placeholder": "Oda Kodu",
+    "error_create": "Oda oluşturulamadı.",
+    "error_join": "Odaya katılınamadı."
+  },
+  "lobby": {
+    "you": "Siz",
+    "waiting_opponent_join": "Rakip bekleniyor…",
+    "waiting_opponent_name": "Rakibin adı bekleniyor…",
+    "enter_name": "Adınızı girin",
+    "confirm": "Onayla"
+  },
+  "countdown": {
+    "starting_in": "Oyun başlıyor"
+  },
+  "scoreboard": {
+    "vs": "VS"
+  },
+  "game": {
+    "room_label": "Oda",
+    "copy_room_id": "Oda kodunu kopyalamak için tıklayın",
+    "you_are": "Siz şunusunuz",
+    "waiting_start": "Oyunun başlaması bekleniyor…",
+    "waiting_opponent": "Rakibin katılması bekleniyor…",
+    "enter_name": "Devam etmek için adınızı girin",
+    "waiting_opponent_name": "Rakibin adı bekleniyor…",
+    "game_starting": "Oyun başlıyor…",
+    "your_turn": "Senin sıran",
+    "opponent_turn": "Rakibin sırası…",
+    "opponent_disconnected": "Rakip bağlantısı kesildi.",
+    "opponent_reconnecting": "Rakip bağlantısı kesildi — yeniden bağlanması bekleniyor…",
+    "opponent_left": "Rakip ayrıldı. Geri dönebilirler.",
+    "you_win": "Kazandınız!",
+    "you_lose": "Kaybettiniz.",
+    "draw": "Berabere!"
+  },
+  "rematch": {
+    "button": "Rövanş",
+    "waiting_opponent": "Rakibin kabul etmesi bekleniyor…",
+    "opponent_wants": "Rakip rövanş istiyor!"
+  }
+}

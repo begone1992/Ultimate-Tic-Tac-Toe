@@ -1,0 +1,19 @@
+<header class="header">
+  <nav class="header__nav" aria-label="Main navigation">
+    <a class="header__brand" routerLink="/" aria-label="Ultimate Tic-Tac-Toe home">
+      <span class="header__brand-mark">✕ ○</span>
+      <span class="header__brand-name">Ultimate TTT</span>
+    </a>
+
+    <div class="header__lang" role="group" aria-label="Language switcher">
+      @for (lang of language.available; track lang.code) {
+        <button
+          class="header__lang-btn"
+          [class.header__lang-btn--active]="language.current() === lang.code"
+          (click)="setLang(lang.code)"
+          [attr.aria-pressed]="language.current() === lang.code"
+        >{{ lang.label }}</button>
+      }
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,32 @@
+<div
+  class="small-board"
+  [class.small-board--playable]="isPlayable() && !isGameFinished()"
+  [class.small-board--finished]="board().isFinished"
+  [class.small-board--inactive]="!isPlayable() && !board().isFinished && !isGameFinished()"
+  [attr.aria-label]="'Board ' + boardIndex()"
+>
+  <!-- Always render cells so the game history stays visible. -->
+  <div class="small-board__grid">
+    @for (cell of board().cells; track $index; let i = $index) {
+      <app-cell
+        [value]="cell"
+        [disabled]="isCellDisabled(i)"
+        (cellClicked)="onCellClicked(i)"
+      />
+    }
+  </div>
+
+  <!--
+    Winner overlay — shown on top of the cells once the board is resolved.
+    Semi-transparent so the underlying moves remain visible.
+  -->
+  @if (board().isFinished) {
+    <div
+      class="small-board__result"
+      [class.small-board__result--x]="board().winner === 'X'"
+      [class.small-board__result--o]="board().winner === 'O'"
+      [class.small-board__result--draw]="board().winner === 'Draw'"
+      aria-hidden="true"
+    >{{ board().winner === 'Draw' ? '–' : board().winner }}</div>
+  }
+</div>

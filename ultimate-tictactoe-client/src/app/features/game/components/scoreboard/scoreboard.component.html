@@ -1,0 +1,25 @@
+<div class="scoreboard">
+
+  <!-- My side -->
+  <div class="scoreboard__side scoreboard__side--me"
+       [class.scoreboard__side--x]="mySymbol() === 'X'"
+       [class.scoreboard__side--o]="mySymbol() === 'O'"
+       [class.scoreboard__side--active]="isMyTurn()">
+    <span class="scoreboard__symbol">{{ mySymbol() }}</span>
+    <span class="scoreboard__name">{{ myName() || mySymbol() }}</span>
+    <span class="scoreboard__score">{{ myScore() }}</span>
+  </div>
+
+  <span class="scoreboard__divider">{{ 'scoreboard.vs' | translate }}</span>
+
+  <!-- Opponent side -->
+  <div class="scoreboard__side scoreboard__side--opponent"
+       [class.scoreboard__side--x]="mySymbol() === 'O'"
+       [class.scoreboard__side--o]="mySymbol() === 'X'"
+       [class.scoreboard__side--active]="!isMyTurn()">
+    <span class="scoreboard__score">{{ opponentScore() }}</span>
+    <span class="scoreboard__name">{{ opponentName() || (mySymbol() === 'X' ? 'O' : 'X') }}</span>
+    <span class="scoreboard__symbol">{{ mySymbol() === 'X' ? 'O' : 'X' }}</span>
+  </div>
+
+</div>

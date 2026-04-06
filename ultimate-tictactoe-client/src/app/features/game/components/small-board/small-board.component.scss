@@ -1,0 +1,72 @@
+.small-board {
+  position: relative;
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition:
+    box-shadow 200ms ease,
+    opacity 200ms ease,
+    background 200ms ease;
+
+  // Active board — glowing accent ring
+  &--playable {
+    box-shadow: var(--shadow-accent);
+    animation: pulse-border 2s ease-in-out infinite;
+    background: var(--color-surface-2);
+  }
+
+  // Finished (not active, not the current target) — subtly dimmed
+  &--finished:not(.small-board--playable) {
+    opacity: 0.8;
+  }
+
+  // Inactive non-finished boards — dim them so the active one stands out
+  &--inactive {
+    opacity: 0.45;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    padding: 2px;
+    height: 100%;
+    // The grid lines
+    background: var(--color-border);
+  }
+
+  // Outcome overlay — rendered on top of cells once the board is resolved
+  &__result {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 900;
+    font-size: clamp(2rem, 6vw, 4rem);
+    pointer-events: none;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    animation: scale-in 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+    &--x {
+      background: color-mix(in srgb, var(--color-bg) 65%, transparent);
+      color: var(--color-x);
+      text-shadow: 0 0 20px var(--color-x-glow);
+    }
+
+    &--o {
+      background: color-mix(in srgb, var(--color-bg) 65%, transparent);
+      color: var(--color-o);
+      text-shadow: 0 0 20px var(--color-o-glow);
+    }
+
+    &--draw {
+      background: color-mix(in srgb, var(--color-bg) 65%, transparent);
+      color: var(--color-text-muted);
+      font-size: clamp(1rem, 3vw, 2rem);
+      letter-spacing: 0.05em;
+    }
+  }
+}
